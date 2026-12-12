@@ -71,6 +71,25 @@ html_theme_options = {
 }
 html_static_path = ["_static"]
 
+#: Announcement banner shared by the websites of the DataLab Platform projects,
+#: published from https://github.com/DataLab-Platform/announcement (an empty
+#: fragment shows no banner): it can be changed without rebuilding this site
+ANNOUNCEMENT_URL = "https://datalab-platform.com/announcement/{language}.html"
+
+
+def set_announcement(app, config):
+    """Show the shared announcement banner in the language of the documentation."""
+    language = "fr" if (config.language or "").startswith("fr") else "en"
+    config.html_theme_options["announcement"] = ANNOUNCEMENT_URL.format(
+        language=language
+    )
+
+
+def setup(app):
+    """Setup function for Sphinx."""
+    app.connect("config-inited", set_announcement)
+
+
 # -- Options for LaTeX output ------------------------------------------------
 latex_logo = "_static/DataLab-Kernel-Banner.svg"
 
